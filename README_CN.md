@@ -11,11 +11,11 @@
 | 组件 | 接口 | 地址 / 引脚 | 说明 |
 |-----------|-----------|---------------|-------|
 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | — | — | DFRobot `DFR0992-EN`；Arduino core `UNIHIKER:esp32:k10` |
-| [Gravity ADS1115 ADC](https://www.dfrobot.com/product-1730.html) | I2C | `0x49` | DFRobot `DFR0553`；pH 探头接 A0 |
+| [Gravity ADS1115 ADC](https://www.dfrobot.com/product-1730.html) | I2C | `0x49` | DFRobot `DFR0553`；pH 调理板输出接 A1 |
 | [DFRobot KIT0176 电子秤](https://www.dfrobot.com/product-2289.html) | I2C | `0x64` | DFRobot `KIT0176`；HX711 方案，读取反应瓶重量 |
-| 滴定泵 | 舵机 PWM | `P0` | DFRobot 未上线新品，SKU 和链接待补充 |
-| 样品泵 | 舵机 PWM | `P1` | DFRobot 未上线新品，SKU 和链接待补充 |
-| 泵电源 | 外部电源 | — | 按蠕动泵工程规格选型，并与 K10 共地 |
+| 滴定泵 | 舵机 PPM | `P0` | [Gravity 数字蠕动泵 V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
+| 样品泵 | 舵机 PPM | `P1` | [Gravity 数字蠕动泵 V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
+| 泵电源 | 两泵共用 1 个 | DC 插孔 | [12 V / 1 A 电源适配器（DC 5.5 × 2.1 mm） (FIT1052)](https://www.dfrobot.com/product-3182.html) |
 
 完整数量、DFRobot 官方 SKU 和采购注意事项见[物料清单](docs/BOM_CN.md)。
 
@@ -29,8 +29,20 @@ K10 (3.3 V I2C)          ADS1115 (0x49)           电子秤 (0x64)
 │
 ├─ P0  ──► 滴定泵舵机信号线
 ├─ P1  ──► 样品泵舵机信号线
-└─ 泵 V+/GND ─► 外部稳压电源（按蠕动泵工程规格选型）
+└─ 3.3 V / GND ─► 两台泵的 Gravity VCC / GND
+
+FIT1052 × 1 ─► DC 一分二线 ─► 两台泵的 12 V DC 插孔
 ```
+
+## K10 无硬件仿真
+
+安装 PlatformIO 和[支持 K10 的 esp32sim](https://github.com/rockets-cn/unihiker-k10-skills/blob/master/unihiker-k10-platformio/references/k10-esp32sim-simulation.md) 后，在项目根目录运行以下命令。无需连接开发板或生成设备密码。
+
+```sh
+python scripts/k10_sim.py
+```
+
+脚本只编译 `unihiker-sim`，模拟按键并检查启动、加样暂停、长按急停和滴定终点。每个场景的屏幕截图、按键脚本和日志保存在 `build/sim/`。已编译后可用 `python scripts/k10_sim.py --no-build --case endpoint` 单独复测。详见[仿真说明](docs/SIMULATION.md)。
 
 ---
 

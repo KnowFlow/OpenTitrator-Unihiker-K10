@@ -668,6 +668,22 @@ int main() {
     RunOutput completedFreshHold = staleHoldEngine.step(finishFreshHold);
     expectEqual(completedFreshHold.phase, RunPhase::Done, "continuous fresh endpoint observations complete hold");
 
+    RunEngine pausedHold;
+    enterRunning(pausedHold);
+    pausedHold.step(beginHold);
+    RunInput pause = runningTick(500U, 7.0f);
+    pause.command = RunCommand::Pause;
+    pausedHold.step(pause);
+    RunInput resume = runningTick(5000U, 7.0f);
+    resume.command = RunCommand::Resume;
+    pausedHold.step(resume);
+    pausedHold.step(warmupTick(5100U, true));
+    RunInput afterPause = runningTick(5200U, 7.0f);
+    afterPause.context.settings.holdSeconds = 2U;
+    RunOutput newHold = pausedHold.step(afterPause);
+    expectEqual(newHold.status, RunStatusCode::HoldingEndpoint, "pause time cannot count toward endpoint hold");
+    expectTrue(!newHold.finalizeResult, "resume requires a new endpoint hold");
+
     RunEngine immediateEngine;
     enterRunning(immediateEngine);
     RunOutput immediate = immediateEngine.step(runningTick(10U, 7.0f));

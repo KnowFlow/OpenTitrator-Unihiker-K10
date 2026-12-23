@@ -11,11 +11,11 @@ A standalone pH titration controller for the **UNIHIKER K10** (ESP32-S3). It aut
 | Component | Interface | Address / Pin | Notes |
 |-----------|-----------|---------------|-------|
 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | — | — | DFRobot `DFR0992-EN`; Arduino core `UNIHIKER:esp32:k10` |
-| [Gravity ADS1115 ADC](https://www.dfrobot.com/product-1730.html) | I2C | `0x49` | DFRobot `DFR0553`; pH probe on A0 |
+| [Gravity ADS1115 ADC](https://www.dfrobot.com/product-1730.html) | I2C | `0x49` | DFRobot `DFR0553`; conditioned pH output on A1 |
 | [DFRobot KIT0176 scale](https://www.dfrobot.com/product-2289.html) | I2C | `0x64` | DFRobot `KIT0176`; HX711-based, reads reactor weight |
-| Titrant pump | Servo PWM | `P0` | Unreleased DFRobot peristaltic pump; SKU and link pending |
-| Sample pump | Servo PWM | `P1` | Unreleased DFRobot peristaltic pump; SKU and link pending |
-| Pump power | External supply | — | Follow the pump engineering specification; common ground with K10 |
+| Titrant pump | Servo PPM | `P0` | [Gravity Digital Peristaltic Pump V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
+| Sample pump | Servo PPM | `P1` | [Gravity Digital Peristaltic Pump V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
+| Pump power | One shared adapter | DC jack | [12 V / 1 A adapter (5.5 × 2.1 mm DC) (FIT1052)](https://www.dfrobot.com/product-3182.html) |
 
 See the complete [Bill of Materials](docs/BOM.md) for quantities, official DFRobot SKUs and ordering notes.
 
@@ -29,8 +29,20 @@ K10 (3.3 V I2C)          ADS1115 (0x49)           Scale (0x64)
 │
 ├─ P0  ──► Titrant pump servo signal
 ├─ P1  ──► Sample pump servo signal
-└─ Pump V+/GND ─► External regulated supply (follow pump specification)
+└─ 3.3 V / GND ─► Gravity VCC / GND on both pumps
+
+1 × FIT1052 ─► DC Y-splitter ─► both 12 V pump jacks
 ```
+
+## Simulate the K10 without hardware
+
+Install PlatformIO and [esp32sim with K10 support](https://github.com/rockets-cn/unihiker-k10-skills/blob/master/unihiker-k10-platformio/references/k10-esp32sim-simulation.md). From the project root, run the following command without a board or device credentials.
+
+```sh
+python scripts/k10_sim.py
+```
+
+This builds only `unihiker-sim` and checks startup, pause during filling, emergency stop and the pH endpoint. Find the TFT frames, button scripts and logs in `build/sim/`. To repeat one case after building, run `python scripts/k10_sim.py --no-build --case endpoint`. See the [simulation guide](docs/SIMULATION.md).
 
 ---
 

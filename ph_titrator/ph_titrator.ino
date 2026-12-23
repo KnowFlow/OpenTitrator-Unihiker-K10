@@ -21,8 +21,14 @@ struct SettingsCandidate;
 class PumpController;
 
 UNIHIKER_K10 k10;
-Servo titrantPumpServo;
-Servo samplePumpServo;
+#ifdef TITRATOR_SIM
+#include "sim_pump.h"
+using PumpOutput = SimPump;
+#else
+using PumpOutput = Servo;
+#endif
+PumpOutput titrantPumpServo;
+PumpOutput samplePumpServo;
 WebServer server(80);
 Preferences preferences;
 Esp32AuthCrypto authCrypto;
@@ -160,12 +166,24 @@ extern bool webReady;
 class Ads1115PhSensor {
 public:
   bool begin() {
+#ifdef TITRATOR_SIM
+    return true;
+#else
     return devicePresent(ADS1115_ADDR);
+#endif
   }
 
   PhReading read() {
     PhReading reading;
+#ifdef TITRATOR_SIM
+    // Synthetic response, converted back to ADS counts before normal filtering.
+    const float ph = 5.8f + 1.2f * min(1.0f, titrantPumpServo.grams() / 0.06f);
+    const float fraction = (ph - phCalibration.lowPh) / (phCalibration.highPh - phCalibration.lowPh);
+    int16_t raw = lroundf((phCalibration.lowAdsMillivolts + fraction *
+                          (phCalibration.highAdsMillivolts - phCalibration.lowAdsMillivolts)) / 0.125f);
+#else
     int16_t raw = readSingleEnded(PH_ADC_CHANNEL);
+#endif
     if (raw == INT16_MIN) {
       return reading;
     }
@@ -243,6 +261,9 @@ private:
 class ScaleSensor {
 public:
   bool begin() {
+#ifdef TITRATOR_SIM
+    return true;
+#else
     if (!devicePresent(SCALE_ADDR)) {
       return false;
     }
@@ -269,12 +290,17 @@ public:
       calibration = storedCalibration;
     }
     return true;
+#endif
   }
 
   void peel() {
+#ifdef TITRATOR_SIM
+    tareGrams = samplePumpServo.grams() + titrantPumpServo.grams();
+#else
     offset = averageRaw(10);
     uint8_t data = 0;
     writeRegister(0x73, &data, 1);
+#endif
   }
 
   float calibrationFactor() const {
@@ -289,6 +315,11 @@ public:
 
   ScaleReading read() {
     ScaleReading reading;
+#ifdef TITRATOR_SIM
+    reading.grams = reading.rawGrams = samplePumpServo.grams() + titrantPumpServo.grams() - tareGrams;
+    reading.ok = true;
+    return reading;
+#else
     long value = averageRaw(6);
     if (value == 0) {
       return reading;
@@ -308,9 +339,13 @@ public:
     reading.rawGrams = reading.grams;
     reading.ok = true;
     return reading;
+#endif
   }
 
 private:
+#ifdef TITRATOR_SIM
+  float tareGrams = 0;
+#endif
   long offset = 0;
   float calibration = 2236.0f;
 
@@ -546,7 +581,7 @@ uint16_t scaleTitrantPulseMs(uint16_t pulseMs, int percent) {
 
 class PumpController {
 public:
-  void begin(Servo &servoRef, int pin, int runPulseUs) {
+  void begin(PumpOutput &servoRef, int pin, int runPulseUs) {
     servo = &servoRef;
     servo->setPeriodHertz(50);
     servo->attach(pin, 500, 2500);
@@ -622,7 +657,7 @@ public:
   }
 
 private:
-  Servo *servo = nullptr;
+  PumpOutput *servo = nullptr;
   uint32_t runUntilMs = 0;
   uint32_t burstCycleStartedMs = 0;
   int runUs = PUMP_STOP_US;
@@ -1385,7 +1420,10 @@ void applyRunOutput(const RunOutput &output) {
     consumedGrams = output.selectedUsedTitrantGrams;
     resultValue = computeTitrationResult(settings, activeTitrantMolarity(), endpointUsedGrams, settings.sampleGrams);
   }
-  setState(runStateForPhase(output.phase), runStatusText(output.status));
+  if (output.phase != previousPhase || output.status != lastRunOutput.status ||
+      state != runStateForPhase(output.phase)) {
+    setState(runStateForPhase(output.phase), runStatusText(output.status));
+  }
   lastRunOutput = output;
 }
 
@@ -1699,6 +1737,13 @@ void sampleSensors() {
 }
 
 void runController() {
+  // Inactive ticks would overwrite the setup pages and startup errors with MODE.
+  if (runEngine.phase() == RunPhase::Inactive) return;
+  // Running evaluates new pH observations. A loop between two scheduled
+  // conversions is not a stale reading and must not reset the endpoint hold.
+  // Still dispatch faults, OTA locks and all time-driven phases immediately.
+  if (runEngine.phase() == RunPhase::Running && !phSampleFresh &&
+      lastPh.adcOk && phReady && scaleReady && !sensorFault && !httpOtaSafetyLock) return;
   dispatchRunCommand(RunCommand::Tick);
 }
 
@@ -2722,6 +2767,24 @@ void loadCalibration() {
   }
 }
 
+void drawRow(const char *text, uint8_t row, uint32_t color) {
+#ifdef TITRATOR_SIM
+  // The K10's external GT30 font chip is absent in esp32sim. Use LVGL's
+  // built-in font on the same display, retaining the firmware's row layout.
+  static lv_obj_t *labels[13] = {};
+  lv_obj_t *&label = labels[row - 1];
+  if (!label) {
+    label = lv_label_create(lv_scr_act());
+    lv_obj_set_pos(label, 9, (row - 1) * 24 + 8);
+    lv_obj_set_style_text_font(label, LV_FONT_DEFAULT, 0);
+  }
+  lv_obj_set_style_text_color(label, lv_color_hex(color), 0);
+  lv_label_set_text(label, text);
+#else
+  k10.canvas->canvasText(text, row, color);
+#endif
+}
+
 void drawDisplay() {
   if (!displayDirty) {
     return;
@@ -2730,52 +2793,77 @@ void drawDisplay() {
 
   char line[48];
 
-  k10.canvas->canvasText("K10 POT TITRATOR", 1, COLOR_WARN);
+#ifdef TITRATOR_SIM
+  extern SemaphoreHandle_t xLvglMutex;
+  xSemaphoreTake(xLvglMutex, portMAX_DELAY);
+  drawRow("K10 TITRATOR SIM", 1, COLOR_WARN);
+#else
+  drawRow("K10 POT TITRATOR", 1, COLOR_WARN);
+#endif
 
   if (lastPh.adcOk) {
     snprintf(line, sizeof(line), "pH %.2f  mV %.0f", lastPh.ph, lastPh.millivolts);
   } else {
     snprintf(line, sizeof(line), "pH --    mV --");
   }
-  k10.canvas->canvasText(line, 3, lastPh.adcOk ? COLOR_OK : COLOR_WARN);
+  drawRow(line, 3, lastPh.adcOk ? COLOR_OK : COLOR_WARN);
 
   if (settings.endpoint == ControlEndpoint::Millivolts) {
     snprintf(line, sizeof(line), "TARGET %.0fmV %s", settings.targetMillivolts, trendText());
   } else {
     snprintf(line, sizeof(line), "TARGET %.2fpH %s", settings.targetPh, trendText());
   }
-  k10.canvas->canvasText(line, 4, COLOR_TEXT);
+  drawRow(line, 4, COLOR_TEXT);
 
   snprintf(line, sizeof(line), "USED %.1f/%.0fg", consumedGrams, settings.maxConsumedGrams);
-  k10.canvas->canvasText(line, 5, consumedGrams >= settings.maxConsumedGrams ? COLOR_ERROR : COLOR_OK);
+  drawRow(line, 5, consumedGrams >= settings.maxConsumedGrams ? COLOR_ERROR : COLOR_OK);
 
   if (scaleReady) {
     snprintf(line, sizeof(line), "REACTOR %.1fg", lastScale.grams);
   } else {
     snprintf(line, sizeof(line), "REACTOR --");
   }
-  k10.canvas->canvasText(line, 6, scaleReady ? COLOR_TEXT : COLOR_WARN);
+  drawRow(line, 6, scaleReady ? COLOR_TEXT : COLOR_WARN);
 
   snprintf(line, sizeof(line), "STATE %s", stateLabel().c_str());
-  k10.canvas->canvasText(line, 8, state == RunState::Error ? COLOR_ERROR : COLOR_WARN);
+  drawRow(line, 8, state == RunState::Error ? COLOR_ERROR : COLOR_WARN);
 
+#ifdef TITRATOR_SIM
+  snprintf(line, sizeof(line), "%s", lastRunOutput.status == RunStatusCode::ReStabilizingAfterResume
+           ? "Restabilizing" : statusLine.c_str());
+  static String previous;
+  String current = stateLabel() + "/" + statusLine;
+  if (current != previous) {
+    printf("[sim] %lu %s pH=%.3f sample=%.3f titrant=%.3f pumps=%d%d result=%.6f\n",
+           (unsigned long)millis(), current.c_str(), lastPh.ph, samplePumpServo.grams(),
+           titrantPumpServo.grams(), samplePumpServo.active(), titrantPumpServo.active(), resultValue);
+    previous = current;
+  }
+#else
   snprintf(line, sizeof(line), "%s %s", staIpAddress != "0.0.0.0" ? "STA" : "AP", ipAddress.c_str());
-  k10.canvas->canvasText(line, 9, COLOR_WARN);
+#endif
+  drawRow(line, 9, COLOR_WARN);
 
   snprintf(line, sizeof(line), "PULSE %s  S %.1f/%.1f", pump.isRunning() ? "ON" : "off", sampleDeliveredGrams, settings.sampleGrams);
-  k10.canvas->canvasText(line, 11, pump.isRunning() || samplePump.isRunning() ? COLOR_WARN : COLOR_MUTED);
+  drawRow(line, 11, pump.isRunning() || samplePump.isRunning() ? COLOR_WARN : COLOR_MUTED);
 
   snprintf(line, sizeof(line), "RESULT %.*f", resultDecimals(), resultValue);
-  k10.canvas->canvasText(line, 12, resultValue > 0.0f ? COLOR_OK : COLOR_MUTED);
+  drawRow(line, 12, resultValue > 0.0f ? COLOR_OK : COLOR_MUTED);
 
   snprintf(line, sizeof(line), "ADC %s  SCALE %s", lastPh.adcOk ? "OK" : "NO", scaleReady ? "OK" : "NO");
-  k10.canvas->canvasText(line, 13, (lastPh.adcOk && scaleReady) ? COLOR_MUTED : COLOR_WARN);
+  drawRow(line, 13, (lastPh.adcOk && scaleReady) ? COLOR_MUTED : COLOR_WARN);
 
+#ifdef TITRATOR_SIM
+  lv_refr_now(nullptr);
+  xSemaphoreGive(xLvglMutex);
+#else
   k10.canvas->updateCanvas();
+#endif
 }
 
 void setup() {
   Serial.begin(115200);
+#ifndef TITRATOR_SIM
   AuthCredential factoryCredential, administratorCredential;
   bool factoryLoaded = authStore.loadFactory(factoryCredential);
   bool administratorLoaded = authStore.loadAdministrator(administratorCredential);
@@ -2784,10 +2872,13 @@ void setup() {
   if (administratorLoaded) authManager.setAdministratorCredential(administratorCredential);
   loadWifiSettings();
   startNetwork();
+#endif
 
   k10.begin();
   k10.initScreen(SCREEN_DIR);
+#ifndef TITRATOR_SIM
   k10.creatCanvas();
+#endif
   k10.setScreenBackground(COLOR_BG);
   Wire.begin();
 
@@ -2825,7 +2916,9 @@ void loop() {
     server.handleClient();
   }
   updatePumpTimeouts();
+#ifndef TITRATOR_SIM
   updateNetworkStatus();
+#endif
   if (restartPending && millis() - restartAtMs >= RESTART_DELAY_MS) {
     pump.stop();
     samplePump.stop();
@@ -2839,6 +2932,9 @@ void loop() {
     runController();
   }
   drawDisplay();
+#ifdef TITRATOR_SIM
+  delay(1);  // Let the emulator fast-forward between polls.
+#endif
 }
 
 #endif

@@ -150,6 +150,7 @@ RunOutput RunEngine::step(const RunInput &input) {
              (phase_ == RunPhase::SampleFilling || phase_ == RunPhase::FilterWarmup ||
               phase_ == RunPhase::Running || phase_ == RunPhase::Dosing ||
               phase_ == RunPhase::Settling)) {
+    endpointHold_.reset();
     pausedPhase_ = phase_;
     phase_ = RunPhase::Paused;
   } else if (input.command == RunCommand::Resume && phase_ == RunPhase::Paused) {
