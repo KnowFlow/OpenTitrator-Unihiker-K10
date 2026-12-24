@@ -48,12 +48,19 @@ The complete ordering list is maintained in the [Bill of Materials](BOM.md), inc
 | 1 | [12 V / 1 A power adapter](https://www.dfrobot.com/product-3182.html) | `FIT1052` |
 | 1 | DC Y-splitter or distribution harness | — |
 | 1 | [Mini magnetic stirrer](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | — |
-| 1 each | Stir bar, reaction vessel, K10 USB-C supply | — |
-| As needed | Tubing, fittings, wiring, buffer solutions, titrant and PPE | — |
+| 1 each | Stir bar, reaction vessel, holder, K10 USB-C supply and cable | — |
+| As needed | Tubing, fittings, wiring, terminals, buffers, titrant, sample containers and PPE | — |
 
-| [DFRobot SEN0161 pH kit](https://www.dfrobot.com/product-1025.html) | [Mini magnetic stirrer (Taobao listing)](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
-|:---:|:---:|
-| [<img src="images/sen0161.png" width="260" alt="SEN0161 probe, signal board and cable">](https://www.dfrobot.com/product-1025.html) | [<img src="images/magnetic-stirrer.png" width="260" alt="Mini magnetic stirrer with speed knob">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+### Parts and supplies
+
+Click a product photo to open its listing. Photos from the stir bar onward are examples. Brands, pack sizes and reagent concentrations in the images are illustrative. [Photo credits](images/README.md)
+
+| [<img src="images/k10.png" width="142" alt="UNIHIKER K10">](https://www.dfrobot.com/product-2904.html)<br>[UNIHIKER K10 × 1](https://www.dfrobot.com/product-2904.html) | [<img src="images/sen0161.png" width="142" alt="pH sensor kit">](https://www.dfrobot.com/product-1025.html)<br>[pH sensor kit × 1](https://www.dfrobot.com/product-1025.html) | [<img src="images/ads1115.png" width="142" alt="ADS1115 ADC">](https://www.dfrobot.com/product-1730.html)<br>[ADS1115 ADC × 1](https://www.dfrobot.com/product-1730.html) | [<img src="images/kit0176.png" width="142" alt="1 kg scale kit">](https://www.dfrobot.com/product-2289.html)<br>[1 kg scale kit × 1](https://www.dfrobot.com/product-2289.html) |
+|:---:|:---:|:---:|:---:|
+| [<img src="images/dfr1261.png" width="142" alt="Peristaltic pump V2">](https://www.dfrobot.com/product-3170.html)<br>[Peristaltic pump V2 × 2](https://www.dfrobot.com/product-3170.html) | [<img src="images/fit1052.png" width="142" alt="Shared 12 V supply">](https://www.dfrobot.com/product-3182.html)<br>[Shared 12 V supply × 1](https://www.dfrobot.com/product-3182.html) | [<img src="images/magnetic-stirrer.png" width="142" alt="Mini magnetic stirrer">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582)<br>[Mini magnetic stirrer × 1](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | [<img src="images/stir-bar.png" width="142" alt="Stir bar">](images/stir-bar.png)<br>Stir bar |
+| [<img src="images/dc-splitter.png" width="142" alt="DC Y-splitter">](images/dc-splitter.png)<br>DC Y-splitter | [<img src="images/usb-c.png" width="142" alt="K10 supply and USB-C cable">](images/usb-c.png)<br>K10 supply and USB-C cable | [<img src="images/beaker.png" width="142" alt="Reaction vessel">](images/beaker.png)<br>Reaction vessel | [<img src="images/holder.png" width="142" alt="Vessel holder">](images/holder.png)<br>Vessel holder |
+| [<img src="images/tubing.png" width="142" alt="Tubing">](images/tubing.png)<br>Tubing | [<img src="images/barb.png" width="142" alt="Hose fittings">](images/barb.png)<br>Hose fittings | [<img src="images/wires.png" width="142" alt="Jumper / Gravity cables">](images/wires.png)<br>Jumper / Gravity cables | [<img src="images/terminal.png" width="142" alt="Terminal blocks">](images/terminal.png)<br>Terminal blocks |
+| [<img src="images/buffer.png" width="142" alt="pH buffers">](images/buffer.png)<br>pH buffers | [<img src="images/titrant.png" width="142" alt="Titrant">](images/titrant.png)<br>Titrant | [<img src="images/bottle.png" width="142" alt="Sample container">](images/bottle.png)<br>Sample container | [<img src="images/ppe.png" width="142" alt="Protective equipment">](images/ppe.png)<br>Protective equipment |
 
 ---
 

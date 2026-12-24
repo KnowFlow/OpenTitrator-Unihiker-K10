@@ -19,9 +19,16 @@
 | 样品泵 | 舵机 PPM | `P1` | [Gravity 数字蠕动泵 V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
 | 泵电源 | 两泵共用 1 个 | DC 插孔 | [12 V / 1 A 电源适配器（DC 5.5 × 2.1 mm） (FIT1052)](https://www.dfrobot.com/product-3182.html) |
 
-| [DFRobot SEN0161 pH 计套件](https://www.dfrobot.com/product-1025.html) | [迷你磁力搅拌器（淘宝商品图）](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
-|:---:|:---:|
-| [<img src="docs/images/sen0161.png" width="260" alt="SEN0161 电极、调理板和连接线">](https://www.dfrobot.com/product-1025.html) | [<img src="docs/images/magnetic-stirrer.png" width="260" alt="带调速旋钮的迷你磁力搅拌器">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+### 物料照片
+
+点击商品照片可打开商品页。搅拌子及其后的配件和耗材均为示例，图中品牌、包装数量和试剂浓度仅供识别。 [图片来源](docs/images/README.md)
+
+| [<img src="docs/images/k10.png" width="142" alt="UNIHIKER K10">](https://www.dfrobot.com/product-2904.html)<br>[UNIHIKER K10 × 1](https://www.dfrobot.com/product-2904.html) | [<img src="docs/images/sen0161.png" width="142" alt="pH 计套件">](https://www.dfrobot.com/product-1025.html)<br>[pH 计套件 × 1](https://www.dfrobot.com/product-1025.html) | [<img src="docs/images/ads1115.png" width="142" alt="ADS1115 采集板">](https://www.dfrobot.com/product-1730.html)<br>[ADS1115 采集板 × 1](https://www.dfrobot.com/product-1730.html) | [<img src="docs/images/kit0176.png" width="142" alt="1 kg 称重套件">](https://www.dfrobot.com/product-2289.html)<br>[1 kg 称重套件 × 1](https://www.dfrobot.com/product-2289.html) |
+|:---:|:---:|:---:|:---:|
+| [<img src="docs/images/dfr1261.png" width="142" alt="蠕动泵 V2">](https://www.dfrobot.com/product-3170.html)<br>[蠕动泵 V2 × 2](https://www.dfrobot.com/product-3170.html) | [<img src="docs/images/fit1052.png" width="142" alt="12 V 共用电源">](https://www.dfrobot.com/product-3182.html)<br>[12 V 共用电源 × 1](https://www.dfrobot.com/product-3182.html) | [<img src="docs/images/magnetic-stirrer.png" width="142" alt="迷你磁力搅拌器">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582)<br>[迷你磁力搅拌器 × 1](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | [<img src="docs/images/stir-bar.png" width="142" alt="磁力搅拌子">](docs/images/stir-bar.png)<br>磁力搅拌子 |
+| [<img src="docs/images/dc-splitter.png" width="142" alt="DC 一分二电源线">](docs/images/dc-splitter.png)<br>DC 一分二电源线 | [<img src="docs/images/usb-c.png" width="142" alt="K10 电源和 USB-C 线">](docs/images/usb-c.png)<br>K10 电源和 USB-C 线 | [<img src="docs/images/beaker.png" width="142" alt="反应容器">](docs/images/beaker.png)<br>反应容器 | [<img src="docs/images/holder.png" width="142" alt="容器固定件">](docs/images/holder.png)<br>容器固定件 |
+| [<img src="docs/images/tubing.png" width="142" alt="软管">](docs/images/tubing.png)<br>软管 | [<img src="docs/images/barb.png" width="142" alt="软管接头">](docs/images/barb.png)<br>软管接头 | [<img src="docs/images/wires.png" width="142" alt="杜邦线 / Gravity 线">](docs/images/wires.png)<br>杜邦线 / Gravity 线 | [<img src="docs/images/terminal.png" width="142" alt="接线端子">](docs/images/terminal.png)<br>接线端子 |
+| [<img src="docs/images/buffer.png" width="142" alt="pH 校准缓冲液">](docs/images/buffer.png)<br>pH 校准缓冲液 | [<img src="docs/images/titrant.png" width="142" alt="滴定剂">](docs/images/titrant.png)<br>滴定剂 | [<img src="docs/images/bottle.png" width="142" alt="样品容器">](docs/images/bottle.png)<br>样品容器 | [<img src="docs/images/ppe.png" width="142" alt="个人防护用品">](docs/images/ppe.png)<br>个人防护用品 |
 
 完整数量、DFRobot 官方 SKU 和采购注意事项见[物料清单](docs/BOM_CN.md)。
 
