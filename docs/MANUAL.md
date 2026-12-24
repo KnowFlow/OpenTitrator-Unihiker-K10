@@ -28,21 +28,26 @@
 ## 1. Safety Warnings
 
 - **Chemical safety**: Always wear goggles and gloves when handling acids, bases, or unknown samples.
-- **Electrical safety**: The K10 logic runs at 3.3 V. The peristaltic pumps require an external 12 V supply. **Never** power the pumps directly from the K10 board.
-- **Common ground**: The external pump power supply **must share a ground** with the K10, otherwise the PWM signal will float and pumps may behave erratically.
+- **Electrical safety**: Power the K10 over USB-C. Both DFR1261 pumps share one 12 V motor supply.
+- **Signal ground**: Connect both Gravity GND pins to K10 GND.
 - **Emergency stop**: Press and hold **A+B** for ~1.2 seconds at any time to trigger an emergency stop. Both pumps will halt immediately.
 
 ---
 
 ## 2. What's in the Box
 
-- UNIHIKER K10 board
-- ADS1115 16-bit ADC module (pH probe interface)
-- pH probe (BNC, connect to ADS1115 A0 via adapter)
-- DFRobot KIT0176 I2C scale module + load cell + reactor vessel holder
-- 2× peristaltic pumps with servo plugs (titrant & sample)
-- External 12 V power supply for pumps
-- Jumper wires (I2C, power, PWM)
+The complete ordering list is maintained in the [Bill of Materials](BOM.md), including quantities, official DFRobot links and SKUs.
+
+| Qty. | Item | DFRobot SKU |
+|---:|---|---|
+| 1 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | `DFR0992-EN` |
+| 1 | [Gravity ADS1115 16-Bit ADC Module](https://www.dfrobot.com/product-1730.html) | `DFR0553` |
+| 1 | [Gravity I2C 1 kg Weight Sensor Kit](https://www.dfrobot.com/product-2289.html) | `KIT0176` |
+| 2 | [Gravity Digital Peristaltic Pump V2](https://www.dfrobot.com/product-3170.html) | `DFR1261` |
+| 1 | [12 V / 1 A power adapter](https://www.dfrobot.com/product-3182.html) | `FIT1052` |
+| 1 | DC Y-splitter or distribution harness | — |
+| 1 each | pH electrode/front end, reaction vessel, K10 USB-C supply | — |
+| As needed | Tubing, fittings, wiring, buffer solutions, titrant and PPE | — |
 
 ---
 
@@ -53,18 +58,18 @@ Connect SDA and SCL from the K10 to **both** the ADS1115 and the scale module. C
 
 ```
 K10 3.3 V  ──► ADS1115 VCC
-K10 GND    ──► ADS1115 GND  ──► Scale GND ──► Pump PSU GND
+K10 GND    ──► ADS1115 GND  ──► Scale GND ──► Gravity GND
 K10 SDA    ──► ADS1115 SDA  ──► Scale SDA
 K10 SCL    ──► ADS1115 SCL  ──► Scale SCL
 ```
 
 ### 3.2 pH Probe
-Plug the pH probe BNC into the ADS1115 A0 channel adapter. The ADS1115 address is fixed at `0x49`.
+Connect the probe to the BNC front end and its conditioned output to ADS1115 A1 (`PH_ADC_CHANNEL = 1`). The ADS1115 address is fixed at `0x49`.
 
 ### 3.3 Pumps
 - **Titrant pump** signal → `P0`
 - **Sample pump** signal → `P1`
-- Pump power (+12 V) comes from the **external supply**, not the K10.
+- Connect one FIT1052 to both motor jacks using a DC Y-splitter or the existing distribution harness. Connect the Gravity cable to signal, K10 3.3 V and GND. Never connect 12 V to the K10 or Gravity pins.
 
 ### 3.4 Scale
 Place the reactor vessel on the scale platform. The scale module address is `0x64`. Make sure the load cell is pre-loaded slightly so it reads a stable positive value when empty.

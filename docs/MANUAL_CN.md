@@ -28,21 +28,26 @@
 ## 1. 安全警告
 
 - **化学品安全**：操作酸、碱或未知样品时，务必佩戴护目镜和防护手套。
-- **电气安全**：K10 逻辑电路为 3.3 V，蠕动泵需外部 12 V 供电。**严禁**直接从 K10 板载电源驱动泵。
-- **共地要求**：外部泵电源**必须与 K10 共地**，否则 PWM 信号会浮动，导致泵运行异常。
+- **电气安全**：K10 由 USB-C 供电。两台 DFR1261 共用一个 12 V 电源。
+- **信号共地**：将两台泵的 Gravity GND 与 K10 GND 相连。
 - **紧急停止**：任何时候长按 **A+B** 约 1.2 秒即可触发紧急停止，两路泵立即停止。
 
 ---
 
 ## 2. 包装清单
 
-- UNIHIKER K10 主板
-- ADS1115 16 位 ADC 模块（pH 探头接口）
-- pH 探头（BNC 接口，通过转接板接 ADS1115 A0）
-- DFRobot KIT0176 I2C 电子秤模块 + 称重传感器 + 反应瓶支架
-- 2× 蠕动泵及舵机插头（滴定泵 & 样品泵）
-- 泵专用外部 12 V 电源
-- 杜邦线（I2C、电源、PWM）
+完整采购清单见[物料清单](BOM_CN.md)，其中包含数量、DFRobot 官方链接和 SKU。
+
+| 数量 | 物料 | DFRobot SKU |
+|---:|---|---|
+| 1 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | `DFR0992-EN` |
+| 1 | [Gravity ADS1115 16-Bit ADC Module](https://www.dfrobot.com/product-1730.html) | `DFR0553` |
+| 1 | [Gravity I2C 1 kg Weight Sensor Kit](https://www.dfrobot.com/product-2289.html) | `KIT0176` |
+| 2 | [Gravity 数字蠕动泵 V2](https://www.dfrobot.com/product-3170.html) | `DFR1261` |
+| 1 | [12 V / 1 A 电源适配器](https://www.dfrobot.com/product-3182.html) | `FIT1052` |
+| 1 | DC 一分二电源线或分配线束 | — |
+| 各 1 | pH 电极/前端、反应容器、K10 USB-C 电源 | — |
+| 按需 | 软管、接头、线材、缓冲液、滴定剂和个人防护用品 | — |
 
 ---
 
@@ -53,18 +58,18 @@
 
 ```
 K10 3.3 V  ──► ADS1115 VCC
-K10 GND    ──► ADS1115 GND  ──► 秤 GND ──► 泵电源 GND
+K10 GND    ──► ADS1115 GND  ──► 秤 GND ──► Gravity GND
 K10 SDA    ──► ADS1115 SDA  ──► 秤 SDA
 K10 SCL    ──► ADS1115 SCL  ──► 秤 SCL
 ```
 
 ### 3.2 pH 探头
-将 pH 探头 BNC 接头插入 ADS1115 A0 通道转接板。ADS1115 固定地址为 `0x49`。
+将 pH 探头接入 BNC 调理板，再将调理板输出接到 ADS1115 A1（`PH_ADC_CHANNEL = 1`）。ADS1115 固定地址为 `0x49`。
 
 ### 3.3 蠕动泵
 - **滴定泵**信号线 → `P0`
 - **样品泵**信号线 → `P1`
-- 泵电源（+12 V）由**外部电源**提供，不接 K10。
+- 两台泵共用一个 FIT1052，使用 DC 一分二线或现有分配线束连接两个电源插孔。Gravity 三芯线连接信号、K10 3.3 V 和 GND。切勿将 12 V 接到 K10 或 Gravity 接口。
 
 ### 3.4 电子秤
 将反应瓶置于秤盘中央。秤模块地址为 `0x64`。确保称重传感器有轻微预载，空载时能读出稳定的正值。
