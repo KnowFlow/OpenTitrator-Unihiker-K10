@@ -41,13 +41,19 @@
 | 数量 | 物料 | DFRobot SKU |
 |---:|---|---|
 | 1 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | `DFR0992-EN` |
+| 1 | [Gravity 实验室级模拟 pH 计套件](https://www.dfrobot.com/product-1025.html) | `SEN0161` |
 | 1 | [Gravity ADS1115 16-Bit ADC Module](https://www.dfrobot.com/product-1730.html) | `DFR0553` |
 | 1 | [Gravity I2C 1 kg Weight Sensor Kit](https://www.dfrobot.com/product-2289.html) | `KIT0176` |
 | 2 | [Gravity 数字蠕动泵 V2](https://www.dfrobot.com/product-3170.html) | `DFR1261` |
 | 1 | [12 V / 1 A 电源适配器](https://www.dfrobot.com/product-3182.html) | `FIT1052` |
 | 1 | DC 一分二电源线或分配线束 | — |
-| 各 1 | pH 电极/前端、反应容器、K10 USB-C 电源 | — |
+| 1 | [迷你磁力搅拌器](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | — |
+| 各 1 | 搅拌子、反应容器、K10 USB-C 电源 | — |
 | 按需 | 软管、接头、线材、缓冲液、滴定剂和个人防护用品 | — |
+
+| [DFRobot SEN0161 pH 计套件](https://www.dfrobot.com/product-1025.html) | [迷你磁力搅拌器（淘宝商品图）](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+|:---:|:---:|
+| [<img src="images/sen0161.png" width="260" alt="SEN0161 电极、调理板和连接线">](https://www.dfrobot.com/product-1025.html) | [<img src="images/magnetic-stirrer.png" width="260" alt="带调速旋钮的迷你磁力搅拌器">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
 
 ---
 
@@ -64,7 +70,7 @@ K10 SCL    ──► ADS1115 SCL  ──► 秤 SCL
 ```
 
 ### 3.2 pH 探头
-将 pH 探头接入 BNC 调理板，再将调理板输出接到 ADS1115 A1（`PH_ADC_CHANNEL = 1`）。ADS1115 固定地址为 `0x49`。
+将电极接到 SEN0161 调理板的 BNC 接口。调理板使用稳定的 5 V 供电，与 ADS1115 共地。先确认模拟输出在 ADS1115 的输入范围内，再接到 A1（`PH_ADC_CHANNEL = 1`）。ADS1115 地址为 `0x49`。
 
 ### 3.3 蠕动泵
 - **滴定泵**信号线 → `P0`

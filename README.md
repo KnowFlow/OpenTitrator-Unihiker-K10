@@ -2,7 +2,7 @@
 
 [中文](README_CN.md) · [Bill of Materials](docs/BOM.md) · [物料清单](docs/BOM_CN.md) · [User Manual](docs/MANUAL.md) · [使用说明书](docs/MANUAL_CN.md) · [Roadmap](docs/ROADMAP_CN.md)
 
-A standalone pH titration controller for the **UNIHIKER K10** (ESP32-S3). It automates acid–base titration with an adaptive pure-pulse dosing strategy, dual peristaltic pumps, a pH probe with ADS1115 ADC, and an I2C electronic scale.
+A standalone pH titration controller for the **UNIHIKER K10** (ESP32-S3). It automates acid–base titration with an adaptive pure-pulse dosing strategy, dual peristaltic pumps, a SEN0161 pH kit with an ADS1115 ADC, a magnetic stirrer, and an I2C electronic scale.
 
 ---
 
@@ -11,11 +11,17 @@ A standalone pH titration controller for the **UNIHIKER K10** (ESP32-S3). It aut
 | Component | Interface | Address / Pin | Notes |
 |-----------|-----------|---------------|-------|
 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | — | — | DFRobot `DFR0992-EN`; Arduino core `UNIHIKER:esp32:k10` |
+| [Gravity Lab Grade Analog pH Sensor Kit](https://www.dfrobot.com/product-1025.html) | Analog | ADS1115 A1 | 1 × `SEN0161` with probe and 5 V signal board |
 | [Gravity ADS1115 ADC](https://www.dfrobot.com/product-1730.html) | I2C | `0x49` | DFRobot `DFR0553`; conditioned pH output on A1 |
 | [DFRobot KIT0176 scale](https://www.dfrobot.com/product-2289.html) | I2C | `0x64` | DFRobot `KIT0176`; HX711-based, reads reactor weight |
+| [Mini magnetic stirrer](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | Manual speed control | — | 1 unit with a stir bar for mixing the sample |
 | Titrant pump | Servo PPM | `P0` | [Gravity Digital Peristaltic Pump V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
 | Sample pump | Servo PPM | `P1` | [Gravity Digital Peristaltic Pump V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
 | Pump power | One shared adapter | DC jack | [12 V / 1 A adapter (5.5 × 2.1 mm DC) (FIT1052)](https://www.dfrobot.com/product-3182.html) |
+
+| [DFRobot SEN0161 pH kit](https://www.dfrobot.com/product-1025.html) | [Mini magnetic stirrer (Taobao listing)](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+|:---:|:---:|
+| [<img src="docs/images/sen0161.png" width="260" alt="SEN0161 probe, signal board and cable">](https://www.dfrobot.com/product-1025.html) | [<img src="docs/images/magnetic-stirrer.png" width="260" alt="Mini magnetic stirrer with speed knob">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
 
 See the complete [Bill of Materials](docs/BOM.md) for quantities, official DFRobot SKUs and ordering notes.
 

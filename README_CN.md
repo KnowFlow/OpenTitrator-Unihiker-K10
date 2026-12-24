@@ -2,7 +2,7 @@
 
 [English](README.md) · [物料清单](docs/BOM_CN.md) · [Bill of Materials](docs/BOM.md) · [使用说明书](docs/MANUAL_CN.md) · [User Manual](docs/MANUAL.md) · [后续路线图](docs/ROADMAP_CN.md)
 
-基于 **UNIHIKER K10**（ESP32-S3）的独立 pH 滴定控制器。采用自适应纯脉冲加药策略，配合双路蠕动泵、ADS1115 pH 探头和 I2C 电子秤，实现全自动酸碱滴定。
+基于 **UNIHIKER K10**（ESP32-S3）的独立 pH 滴定控制器。采用自适应纯脉冲加药策略，配合双路蠕动泵、SEN0161 pH 计、ADS1115 采集模块、磁力搅拌器和 I2C 电子秤，实现全自动酸碱滴定。
 
 ---
 
@@ -11,11 +11,17 @@
 | 组件 | 接口 | 地址 / 引脚 | 说明 |
 |-----------|-----------|---------------|-------|
 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | — | — | DFRobot `DFR0992-EN`；Arduino core `UNIHIKER:esp32:k10` |
+| [Gravity 实验室级模拟 pH 计套件](https://www.dfrobot.com/product-1025.html) | 模拟信号 | ADS1115 A1 | `SEN0161` × 1，含电极和 5 V 信号调理板 |
 | [Gravity ADS1115 ADC](https://www.dfrobot.com/product-1730.html) | I2C | `0x49` | DFRobot `DFR0553`；pH 调理板输出接 A1 |
 | [DFRobot KIT0176 电子秤](https://www.dfrobot.com/product-2289.html) | I2C | `0x64` | DFRobot `KIT0176`；HX711 方案，读取反应瓶重量 |
+| [迷你磁力搅拌器](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | 手动调速 | — | 1 台，配合搅拌子混匀样品 |
 | 滴定泵 | 舵机 PPM | `P0` | [Gravity 数字蠕动泵 V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
 | 样品泵 | 舵机 PPM | `P1` | [Gravity 数字蠕动泵 V2 (DFR1261)](https://www.dfrobot.com/product-3170.html) |
 | 泵电源 | 两泵共用 1 个 | DC 插孔 | [12 V / 1 A 电源适配器（DC 5.5 × 2.1 mm） (FIT1052)](https://www.dfrobot.com/product-3182.html) |
+
+| [DFRobot SEN0161 pH 计套件](https://www.dfrobot.com/product-1025.html) | [迷你磁力搅拌器（淘宝商品图）](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+|:---:|:---:|
+| [<img src="docs/images/sen0161.png" width="260" alt="SEN0161 电极、调理板和连接线">](https://www.dfrobot.com/product-1025.html) | [<img src="docs/images/magnetic-stirrer.png" width="260" alt="带调速旋钮的迷你磁力搅拌器">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
 
 完整数量、DFRobot 官方 SKU 和采购注意事项见[物料清单](docs/BOM_CN.md)。
 
