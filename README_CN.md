@@ -6,6 +6,18 @@
 
 ---
 
+## K10 屏幕截图
+
+以下是 [esp32sim 仿真记录](https://github.com/KnowFlow/OpenTitrator-Unihiker-K10/blob/codex/ph-titrator/docs/SIMULATION.md)中的 4 张 K10 屏幕截图（240 × 320）。
+
+| 开机待命 | 加样暂停 | 紧急停止 | 到达终点 |
+| :---: | :---: | :---: | :---: |
+| [![K10 开机待命 · MODE](docs/screenshots/sim-idle.png)](docs/screenshots/sim-idle.png) | [![K10 加样暂停 · PAUSE](docs/screenshots/sim-pause.png)](docs/screenshots/sim-pause.png) | [![K10 紧急停止 · DONE (Emergency stop)](docs/screenshots/sim-panic.png)](docs/screenshots/sim-panic.png) | [![K10 到达终点 · DONE (Target reached)](docs/screenshots/sim-endpoint.png)](docs/screenshots/sim-endpoint.png) |
+
+仿真使用内置字体，第 9 行显示运行信息。实机在这一行显示网络地址。 [逐行读屏说明](docs/MANUAL_CN.md#5-屏幕显示说明)
+
+---
+
 ## 硬件
 
 | 组件 | 接口 | 地址 / 引脚 | 说明 |

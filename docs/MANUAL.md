@@ -118,24 +118,32 @@ Connect any phone or laptop to this AP and open the IP shown on screen (usually 
 
 ## 5. Understanding the Screen
 
-| Line | Example | Meaning |
-|------|---------|---------|
-| 1 | `K10 PH TITRATOR` | Title |
-| 3 | `PH 4.52  MV 168` | Current pH and probe millivolts |
-| 4 | `TARGET 7.00 BASE` | Target pH and mode (BASE / ACID) |
-| 5 | `USED 12.3/75G` | Titrant consumed / max limit |
-| 6 | `REACTOR 145.2G` | Current scale reading |
-| 8 | `STATE RUN` | Current state + status message |
-| 9 | `AP 192.168.4.1` | Network info |
-| 11 | `PULSE ON  S 15.0/20.0` | Pump running? + sample delivered / target |
-| 12 | `RESULT 0.00307M` | Calculated sample concentration (mol/L) |
-| 13 | `ADC OK  SCALE OK` | Sensor health |
+These four 240 × 320 K10 screen captures come from the [esp32sim test run](https://github.com/KnowFlow/OpenTitrator-Unihiker-K10/blob/codex/ph-titrator/docs/SIMULATION.md). The simulator uses a built-in font and shows run status on line 9. The board displays its network address there.
 
-**Bottom hints** (primary / secondary) change per state:
-- `A/B SELECT` / `AB NEXT` — choose titration mode
-- `A-   B+` / `AB NEXT` — adjust target pH
-- `A TARE` / `AB NEXT` — ready to start
-- `AB STOP` / `HOLD AB PANIC` — titration active
+| Power on | Sample filling paused |
+| :---: | :---: |
+| [![K10 Power on · MODE](screenshots/sim-idle.png)](screenshots/sim-idle.png) | [![K10 Sample filling paused · PAUSE](screenshots/sim-pause.png)](screenshots/sim-pause.png) |
+| Ready for mode selection at pH 5.80. | 2.3 g of the 20.0 g sample delivered. |
+
+| Emergency stop | Target reached |
+| :---: | :---: |
+| [![K10 Emergency stop · DONE (Emergency stop)](screenshots/sim-panic.png)](screenshots/sim-panic.png) | [![K10 Target reached · DONE (Target reached)](screenshots/sim-endpoint.png)](screenshots/sim-endpoint.png) |
+| Line 9 shows Emergency stop. No valid result. | pH reached 7.00. The result is 0.00015. |
+
+### Reading the display
+
+| Line | Example | Meaning |
+|---:|---|---|
+| 1 | `K10 TITRATOR SIM` | Simulator title. The board displays `K10 POT TITRATOR`. |
+| 3 | `pH 7.00  mV 7` | Current pH and electrode potential in mV. Missing readings appear as `--`. |
+| 4 | `TARGET 7.00pH RISE` | Target, unit and expected direction (`RISE` or `FALL`). The target can also be in mV. |
+| 5 | `USED 0.3/20g` | Titrant mass used / configured limit. |
+| 6 | `REACTOR 20.5g` | Current scale reading. |
+| 8 | `STATE DONE` | Current phase. Both an emergency stop and a successful endpoint end the run with `DONE`. |
+| 9 | `Target reached` | The simulator shows a status message. The board shows AP or STA and its IP address, for example `AP 192.168.4.1`. |
+| 11 | `PULSE off  S 20.2/20.0` | `PULSE` reports the titrant pump state. `S` shows delivered / target sample mass in grams. |
+| 12 | `RESULT 0.00015` | The selected formula determines units and precision. The zero in the emergency stop example is not a valid result. |
+| 13 | `ADC OK  SCALE OK` | ADC and scale readiness. |
 
 ---
 
