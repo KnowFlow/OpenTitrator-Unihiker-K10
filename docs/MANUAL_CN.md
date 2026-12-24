@@ -120,24 +120,32 @@ K10 会自动创建 WiFi 热点：
 
 ## 5. 屏幕显示说明
 
-| 行号 | 示例 | 含义 |
-|------|---------|---------|
-| 1 | `K10 PH TITRATOR` | 标题 |
-| 3 | `PH 4.52  MV 168` | 当前 pH 与探头毫伏值 |
-| 4 | `TARGET 7.00 BASE` | 目标 pH 与模式（BASE / ACID） |
-| 5 | `USED 12.3/75G` | 已消耗滴定剂 / 上限 |
-| 6 | `REACTOR 145.2G` | 电子秤当前读数 |
-| 8 | `STATE RUN` | 当前状态 + 状态信息 |
-| 9 | `AP 192.168.4.1` | 网络信息 |
-| 11 | `PULSE ON  S 15.0/20.0` | 泵是否运行 + 已加样品 / 目标样品量 |
-| 12 | `RESULT 0.00307M` | 计算出的样品浓度（mol/L） |
-| 13 | `ADC OK  SCALE OK` | 传感器健康状态 |
+以下是 [esp32sim 仿真记录](SIMULATION.md)中的 4 张 K10 屏幕截图（240 × 320）。 仿真使用内置字体，第 9 行显示运行信息。实机在这一行显示网络地址。
 
-**底部操作提示**（主提示 / 次提示）随状态变化：
-- `A/B SELECT` / `AB NEXT` — 选择滴定模式
-- `A-   B+` / `AB NEXT` — 调整目标 pH
-- `A TARE` / `AB NEXT` — 就绪，可启动
-- `AB STOP` / `HOLD AB PANIC` — 滴定进行中
+| 开机待命 | 加样暂停 |
+| :---: | :---: |
+| [![K10 开机待命 · MODE](screenshots/sim-idle.png)](screenshots/sim-idle.png) | [![K10 加样暂停 · PAUSE](screenshots/sim-pause.png)](screenshots/sim-pause.png) |
+| 等待选择模式，pH 5.80。 | 已加样 2.3 g，目标 20.0 g。 |
+
+| 紧急停止 | 到达终点 |
+| :---: | :---: |
+| [![K10 紧急停止 · DONE (Emergency stop)](screenshots/sim-panic.png)](screenshots/sim-panic.png) | [![K10 到达终点 · DONE (Target reached)](screenshots/sim-endpoint.png)](screenshots/sim-endpoint.png) |
+| 第 9 行显示 Emergency stop，未生成有效结果。 | pH 达到 7.00，结果为 0.00015。 |
+
+### 逐行读屏
+
+| 行号 | 屏幕示例 | 读法 |
+|---:|---|---|
+| 1 | `K10 TITRATOR SIM` | 仿真标题。实机显示 `K10 POT TITRATOR`。 |
+| 3 | `pH 7.00  mV 7` | 当前 pH 和电极电位（mV）。采集失败时数值显示为 `--`。 |
+| 4 | `TARGET 7.00pH RISE` | 目标值、单位和变化方向。`RISE` 表示上升，`FALL` 表示下降。目标也可用 mV 表示。 |
+| 5 | `USED 0.3/20g` | 已消耗的滴定剂质量 / 设定上限。 |
+| 6 | `REACTOR 20.5g` | 电子秤当前读数。 |
+| 8 | `STATE DONE` | 当前阶段。`DONE` 表示本次运行已结束，结束原因可能是达到终点，也可能是急停。 |
+| 9 | `Target reached` | 仿真显示运行信息。实机显示 AP 或 STA 及其 IP 地址，例如 `AP 192.168.4.1`。 |
+| 11 | `PULSE off  S 20.2/20.0` | `PULSE` 表示滴定泵是否运行，`S` 是已加样品质量 / 目标质量（g）。 |
+| 12 | `RESULT 0.00015` | 结果的单位和小数位由所选公式决定。急停示例中的零值不代表有效结果。 |
+| 13 | `ADC OK  SCALE OK` | 分别显示 ADC 和电子秤的就绪状态。 |
 
 ---
 

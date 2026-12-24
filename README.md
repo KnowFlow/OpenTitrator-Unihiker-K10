@@ -6,6 +6,18 @@ A standalone pH titration controller for the **UNIHIKER K10** (ESP32-S3). It aut
 
 ---
 
+## K10 display screenshots
+
+These four 240 × 320 K10 screen captures come from the [esp32sim test run](docs/SIMULATION.md).
+
+| Power on | Sample filling paused | Emergency stop | Target reached |
+| :---: | :---: | :---: | :---: |
+| [![K10 Power on · MODE](docs/screenshots/sim-idle.png)](docs/screenshots/sim-idle.png) | [![K10 Sample filling paused · PAUSE](docs/screenshots/sim-pause.png)](docs/screenshots/sim-pause.png) | [![K10 Emergency stop · DONE (Emergency stop)](docs/screenshots/sim-panic.png)](docs/screenshots/sim-panic.png) | [![K10 Target reached · DONE (Target reached)](docs/screenshots/sim-endpoint.png)](docs/screenshots/sim-endpoint.png) |
+
+The simulator uses a built-in font and shows run status on line 9. The board displays its network address there. [Screen guide](docs/MANUAL.md#5-understanding-the-screen)
+
+---
+
 ## Hardware
 
 | Component | Interface | Address / Pin | Notes |
