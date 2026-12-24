@@ -41,13 +41,19 @@ The complete ordering list is maintained in the [Bill of Materials](BOM.md), inc
 | Qty. | Item | DFRobot SKU |
 |---:|---|---|
 | 1 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | `DFR0992-EN` |
+| 1 | [Gravity Lab Grade Analog pH Sensor Kit](https://www.dfrobot.com/product-1025.html) | `SEN0161` |
 | 1 | [Gravity ADS1115 16-Bit ADC Module](https://www.dfrobot.com/product-1730.html) | `DFR0553` |
 | 1 | [Gravity I2C 1 kg Weight Sensor Kit](https://www.dfrobot.com/product-2289.html) | `KIT0176` |
 | 2 | [Gravity Digital Peristaltic Pump V2](https://www.dfrobot.com/product-3170.html) | `DFR1261` |
 | 1 | [12 V / 1 A power adapter](https://www.dfrobot.com/product-3182.html) | `FIT1052` |
 | 1 | DC Y-splitter or distribution harness | — |
-| 1 each | pH electrode/front end, reaction vessel, K10 USB-C supply | — |
+| 1 | [Mini magnetic stirrer](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | — |
+| 1 each | Stir bar, reaction vessel, K10 USB-C supply | — |
 | As needed | Tubing, fittings, wiring, buffer solutions, titrant and PPE | — |
+
+| [DFRobot SEN0161 pH kit](https://www.dfrobot.com/product-1025.html) | [Mini magnetic stirrer (Taobao listing)](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+|:---:|:---:|
+| [<img src="images/sen0161.png" width="260" alt="SEN0161 probe, signal board and cable">](https://www.dfrobot.com/product-1025.html) | [<img src="images/magnetic-stirrer.png" width="260" alt="Mini magnetic stirrer with speed knob">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
 
 ---
 
@@ -64,7 +70,7 @@ K10 SCL    ──► ADS1115 SCL  ──► Scale SCL
 ```
 
 ### 3.2 pH Probe
-Connect the probe to the BNC front end and its conditioned output to ADS1115 A1 (`PH_ADC_CHANNEL = 1`). The ADS1115 address is fixed at `0x49`.
+Connect the probe to the SEN0161 BNC socket. Power the signal board from a stable 5 V supply and share ground with the ADS1115. Check that the analog output stays within the ADC input range before connecting it to A1 (`PH_ADC_CHANNEL = 1`). The ADS1115 address is `0x49`.
 
 ### 3.3 Pumps
 - **Titrant pump** signal → `P0`
