@@ -4,37 +4,53 @@
 
 Revision: 2026-12-24
 
-This list covers one reference-build titrator. Quantities do not include optional spares or laboratory consumables. Every DFRobot item below includes the manufacturer SKU and an official DFRobot link.
-
-## DFRobot Parts
-
-| Qty. | Function | DFRobot product | SKU | Official link |
-|---:|---|---|---|---|
-| 1 | Controller, display, Wi-Fi | UNIHIKER K10 | `DFR0992-EN` (DFR0992 family) | [DFRobot product page](https://www.dfrobot.com/product-2904.html) |
-| 1 | pH measurement | Gravity Lab Grade Analog pH Sensor Kit | `SEN0161` | [Product page](https://www.dfrobot.com/product-1025.html) |
-| 1 | 16-bit pH signal acquisition | Gravity: ADS1115 16-Bit ADC Module | `DFR0553` | [DFRobot product page](https://www.dfrobot.com/product-1730.html) |
-| 1 | Reactor mass measurement | Gravity: I2C 1 kg Weight Sensor Kit (HX711) | `KIT0176` | [DFRobot product page](https://www.dfrobot.com/product-2289.html) |
-| 2 | Titrant and sample delivery | Gravity Digital Peristaltic Pump V2 | `DFR1261` | [Product page](https://www.dfrobot.com/product-3170.html) |
-| 1 | Shared motor supply for both pumps | 12 V / 1 A adapter (5.5 × 2.1 mm DC) | `FIT1052` | [Product page](https://www.dfrobot.com/product-3182.html) |
-
-The K10 store SKU may include a regional suffix. The current international DFRobot product page uses `DFR0992-EN`; the hardware family and mechanical model may be labelled `DFR0992`.
-
-## Other Required Parts
-
-| Qty. | Item | Selection notes |
-|---:|---|---|
-| 1 | [Mini magnetic stirrer](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | Taobao variant ID `5964112535582`. Check whether a stir bar is included and order one separately if needed. |
-| 1 | 5.5 × 2.1 mm DC Y-splitter | Connect both pump power jacks. Omit if the build already has a distribution harness. |
-| 1 | USB-C power supply and cable for K10 | Use a stable supply suitable for the K10. Do not power the pumps from the K10. |
-| 1 | Reaction vessel and holder | Must fit the KIT0176 platform and stay within its 1 kg measuring range. |
-| As needed | Tubing, fittings, jumper/Gravity cables, terminal blocks | Order extra tubing to suit the assembled plumbing. |
-| As needed | Buffer solutions, titrant, sample vessels and PPE | Select for the intended analytical method. |
+This list covers one reference-build titrator. Prepare extra parts and laboratory consumables as needed. Every DFRobot item below includes the manufacturer SKU and an official DFRobot link.
 
 ## Product photos
 
-| [DFRobot SEN0161 pH kit](https://www.dfrobot.com/product-1025.html) | [Mini magnetic stirrer (Taobao listing)](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
-|:---:|:---:|
-| [<img src="images/sen0161.png" width="260" alt="SEN0161 probe, signal board and cable">](https://www.dfrobot.com/product-1025.html) | [<img src="images/magnetic-stirrer.png" width="260" alt="Mini magnetic stirrer with speed knob">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) |
+Click a product photo to open its listing. Generic parts and supplies are shown as examples. Brands, pack sizes and reagent concentrations in the images are illustrative. [Photo credits](images/README.md)
+
+### DFRobot Parts
+
+| Photo | Qty. | Product | SKU | Function |
+|:---:|---:|---|---|---|
+| [<img src="images/k10.png" width="115" alt="UNIHIKER K10">](https://www.dfrobot.com/product-2904.html) | 1 | [UNIHIKER K10](https://www.dfrobot.com/product-2904.html) | `DFR0992-EN` (DFR0992 family) | Controller, display, Wi-Fi |
+| [<img src="images/sen0161.png" width="115" alt="pH sensor kit">](https://www.dfrobot.com/product-1025.html) | 1 | [Gravity Lab Grade Analog pH Sensor Kit](https://www.dfrobot.com/product-1025.html) | `SEN0161` | pH measurement |
+| [<img src="images/ads1115.png" width="115" alt="ADS1115 ADC">](https://www.dfrobot.com/product-1730.html) | 1 | [Gravity: ADS1115 16-Bit ADC Module](https://www.dfrobot.com/product-1730.html) | `DFR0553` | 16-bit pH signal acquisition |
+| [<img src="images/kit0176.png" width="115" alt="1 kg scale kit">](https://www.dfrobot.com/product-2289.html) | 1 | [Gravity: I2C 1 kg Weight Sensor Kit (HX711)](https://www.dfrobot.com/product-2289.html) | `KIT0176` | Reactor mass measurement |
+| [<img src="images/dfr1261.png" width="115" alt="Peristaltic pump V2">](https://www.dfrobot.com/product-3170.html) | 2 | [Gravity Digital Peristaltic Pump V2](https://www.dfrobot.com/product-3170.html) | `DFR1261` | Titrant and sample delivery |
+| [<img src="images/fit1052.png" width="115" alt="Shared 12 V supply">](https://www.dfrobot.com/product-3182.html) | 1 | [12 V / 1 A adapter (5.5 × 2.1 mm DC)](https://www.dfrobot.com/product-3182.html) | `FIT1052` | Shared motor supply for both pumps |
+
+The K10 store SKU may include a regional suffix. The current international DFRobot product page uses `DFR0992-EN`; the hardware family and mechanical model may be labelled `DFR0992`.
+
+### Other Required Parts
+
+| Photo | Qty. | Item | Selection notes |
+|:---:|---:|---|---|
+| [<img src="images/magnetic-stirrer.png" width="115" alt="Mini magnetic stirrer">](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | 1 | [Mini magnetic stirrer](https://item.taobao.com/item.htm?id=921970157940&skuId=5964112535582) | Taobao variant ID `5964112535582`. Check whether a stir bar is included and order one separately if needed. |
+| [<img src="images/stir-bar.png" width="110" alt="Stir bar">](images/stir-bar.png) | 1 | Stir bar | Order only if the stirrer does not include one. |
+| [<img src="images/dc-splitter.png" width="110" alt="DC Y-splitter">](images/dc-splitter.png) | 1 | DC Y-splitter | 5.5 × 2.1 mm DC, one female to two male plugs. Skip if a distribution harness is already fitted. |
+| [<img src="images/usb-c.png" width="110" alt="K10 supply and USB-C cable">](images/usb-c.png) | 1 | K10 supply and USB-C cable | Use a suitable supply for the K10. Do not power the pumps from the K10. |
+| [<img src="images/beaker.png" width="110" alt="Reaction vessel">](images/beaker.png) | 1 | Reaction vessel | Choose a vessel that fits the KIT0176 platform. Keep the total load, including liquid and fixtures, within 1 kg. |
+| [<img src="images/holder.png" width="110" alt="Vessel holder">](images/holder.png) | 1 | Vessel holder | Match the holder to the vessel and platform. The clamp illustrates the type of fitting only. An external stand must not carry any of the weighed load. |
+
+### Tubing and wiring examples
+
+| Photo | Qty. | Item | Selection notes |
+|:---:|---:|---|---|
+| [<img src="images/tubing.png" width="110" alt="Tubing">](images/tubing.png) | As needed | Tubing | Each pump includes 1 m of silicone tubing. Check the required length and fluid compatibility. |
+| [<img src="images/barb.png" width="110" alt="Hose fittings">](images/barb.png) | As needed | Hose fittings | Each pump head includes two fittings. Match any extras to the tubing diameter. |
+| [<img src="images/wires.png" width="110" alt="Jumper / Gravity cables">](images/wires.png) | As needed | Jumper / Gravity cables | Check the cables supplied with each kit before ordering extra lengths or connectors. |
+| [<img src="images/terminal.png" width="110" alt="Terminal blocks">](images/terminal.png) | As needed | Terminal blocks | Match the wire size and wiring layout. |
+
+### Laboratory supplies and PPE examples
+
+| Photo | Qty. | Item | Selection notes |
+|:---:|---:|---|---|
+| [<img src="images/buffer.png" width="110" alt="pH buffers">](images/buffer.png) | As needed | pH buffers | Select two buffers for the calibration procedure. |
+| [<img src="images/titrant.png" width="110" alt="Titrant">](images/titrant.png) | As needed | Titrant | Choose the reagent and concentration specified by the analytical method. |
+| [<img src="images/bottle.png" width="110" alt="Sample container">](images/bottle.png) | As needed | Sample container | Match the material and volume to the sample. |
+| [<img src="images/ppe.png" width="110" alt="Protective equipment">](images/ppe.png) | As needed | Protective equipment | Goggles and gloves are shown as examples. Select protection according to the reagent safety data sheets. |
 
 ## Ordering and Power Notes
 
